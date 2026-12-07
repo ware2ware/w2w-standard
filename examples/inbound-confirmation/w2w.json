@@ -1,0 +1,39 @@
+{
+  "w2w": "0.1.0",
+  "message": "inbound_confirmation",
+  "source": "edifact-recadv.edi",
+  "header": {
+    "msg_id": "1",
+    "msg_created_at": "2026-12-10T08:15:00+01:00",
+    "msg_sender_id": "0614141000043",
+    "msg_receiver_id": "0614141000012",
+    "msg_syntax_version": "EDIFACT D96A EAN003",
+    "doc_number": "REC-3001",
+    "doc_issued_at": "2026-12-10",
+    "doc_purpose": "original",
+    "date_goods_receipt": "2026-12-10T08:00:00+01:00",
+    "ref_despatch_advice": "AE-2001",
+    "total_line_count": 1
+  },
+  "parties": [
+    { "party_role": "warehouse_operator", "party_id": "0614141000043", "party_id_scheme": "gln" },
+    { "party_role": "supplier", "party_id": "0614141000012", "party_id_scheme": "gln" }
+  ],
+  "lines": [
+    {
+      "line_number": 1,
+      "item_gtin": "00614141100019",
+      "lot_number": "LOTE-A1",
+      "date_best_before": "2027-06-30",
+      "qty_received": 120,
+      "qty_received_accepted": 118,
+      "qty_received_damaged": 2,
+      "qty_uom": "H87"
+    }
+  ],
+  "conversions": [
+    { "field": "item_gtin", "from": "LIN 0614141100019 (13 digits)", "to": "00614141100019 (GTIN-14)" },
+    { "field": "qty_uom", "from": "EANCOM PCE", "to": "Rec 20 H87" },
+    { "field": "party_role", "from": "NAD+DP (delivery party in a RECADV sent by the warehouse)", "to": "warehouse_operator", "note": "The role is fixed by the agreement between the parties." }
+  ]
+}

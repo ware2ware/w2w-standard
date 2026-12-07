@@ -1,0 +1,57 @@
+{
+  "w2w": "0.1.0",
+  "message": "outbound_order",
+  "source": "x12-940.edi",
+  "header": {
+    "msg_id": "0001",
+    "msg_created_at": "2026-12-07T09:30:00+01:00",
+    "msg_sender_id": "DEPOSITANTE01",
+    "msg_receiver_id": "ALMACEN0001",
+    "msg_test_indicator": true,
+    "msg_syntax_version": "X12 004010",
+    "doc_number": "SAL-1001",
+    "doc_purpose": "original",
+    "ref_order_depositor": "SAL-1001",
+    "ref_po_buyer": "PO-77801",
+    "date_ship_requested": "2026-12-09",
+    "transp_freight_payment": "prepaid",
+    "transp_mode": "road",
+    "total_quantity": { "value": 14, "unit": "XCS" },
+    "total_gross_weight_kg": 98
+  },
+  "parties": [
+    {
+      "party_role": "ship_to",
+      "party_id": "0614141000036",
+      "party_id_scheme": "gln",
+      "party_name": "Tienda Ejemplo Centro",
+      "party_street": "Calle Inventada 1",
+      "party_city": "Zaragoza",
+      "party_postal_code": "50001",
+      "party_country": "ES"
+    }
+  ],
+  "lines": [
+    {
+      "line_number": 1,
+      "item_code_depositor": "ART-001",
+      "item_gtin": "00614141100019",
+      "item_description": "Galletas de ejemplo 200 g",
+      "qty_instructed": 10,
+      "qty_uom": "XCS"
+    },
+    {
+      "line_number": 2,
+      "item_code_depositor": "ART-002",
+      "item_gtin": "00614141100026",
+      "item_description": "Mermelada de ejemplo 340 g",
+      "qty_instructed": 4,
+      "qty_uom": "XCS"
+    }
+  ],
+  "conversions": [
+    { "field": "qty_uom", "from": "X12 355 CA", "to": "Rec 20 XCS" },
+    { "field": "date_ship_requested", "from": "G62*10 20261209", "to": "2026-12-09" },
+    { "field": "msg_created_at", "from": "GS04 20261207 + GS05 0930", "to": "2026-12-07T09:30:00+01:00", "note": "No time zone in X12: the warehouse time zone agreed in the contract (Europe/Madrid) is applied." }
+  ]
+}

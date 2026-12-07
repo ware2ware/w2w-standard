@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ware2ware/w2w-standard/schema/w2w-standard.schema.json",
+  "title": "w2w standard definition file",
+  "description": "Structure of w2w-standard.json: the messages, fields, code lists and mappings of the w2w standard.",
+  "type": "object",
+  "required": ["standard", "version", "messages", "fields", "codelists", "groups"],
+  "$defs": {
+    "text": {
+      "type": "object",
+      "required": ["en", "es"],
+      "properties": { "en": { "type": "string" }, "es": { "type": "string" } },
+      "additionalProperties": false
+    },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "mappingKey": {
+      "type": "object",
+      "required": ["key"],
+      "properties": {
+        "key": { "type": "string" },
+        "message": { "type": "string" },
+        "role": { "type": "string" },
+        "scheme": { "type": "string" },
+        "part": { "type": "string" },
+        "qualifier_at": { "type": "string" },
+        "qualifier_map": { "type": "object" }
+      }
+    },
+    "mapping": {
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "keys": { "type": "array", "items": { "$ref": "#/$defs/mappingKey" } }
+      }
+    }
+  },
+  "properties": {
+    "standard": { "const": "w2w" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "date": { "type": "string", "format": "date" },
+    "status": { "enum": ["draft", "stable"] },
+    "license": { "type": "string" },
+    "principles": { "type": "array", "items": { "type": "object", "required": ["title", "text"], "properties": { "title": { "$ref": "#/$defs/text" }, "text": { "$ref": "#/$defs/text" } } } },
+    "groups": { "type": "object", "additionalProperties": { "$ref": "#/$defs/text" } },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "sender", "definition", "required", "recommended"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "family": { "type": "string" },
+          "name": { "$ref": "#/$defs/text" },
+          "sender": { "enum": ["depositor", "warehouse", "both"] },
+          "definition": { "$ref": "#/$defs/text" },
+          "notes": { "$ref": "#/$defs/text" },
+          "equivalents": { "type": "object", "additionalProperties": { "type": "string" } },
+          "required": { "description": "Fields that must be present. An inner array means one of them is enough.", "type": "array", "items": { "oneOf": [ { "$ref": "#/$defs/id" }, { "type": "array", "items": { "$ref": "#/$defs/id" } } ] } },
+          "recommended": { "type": "array", "items": { "$ref": "#/$defs/id" } }
+        }
+      }
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "group", "name", "definition", "type", "level", "messages", "mappings"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "group": { "type": "string" },
+          "name": { "$ref": "#/$defs/text" },
+          "definition": { "$ref": "#/$defs/text" },
+          "type": { "enum": ["identifier", "code", "integer", "datetime", "boolean", "amount", "date", "measure", "quantity", "text", "decimal", "duration"] },
+          "canonical_unit": { "type": ["string", "null"] },
+          "level": { "enum": ["message", "document", "party", "transport", "logistic_unit", "line", "batch_detail", "master", "stock", "movement", "any"] },
+          "codelist": { "type": ["string", "null"] },
+          "messages": { "type": "array", "items": { "$ref": "#/$defs/id" } },
+          "mappings": {
+            "type": "object",
+            "properties": { "x12": { "$ref": "#/$defs/mapping" }, "edifact": { "$ref": "#/$defs/mapping" }, "gs1_xml": { "$ref": "#/$defs/mapping" } }
+          },
+          "notes": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "codelists": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["description", "values"],
+        "properties": {
+          "description": { "$ref": "#/$defs/text" },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["code", "name"],
+              "properties": { "code": { "type": "string" }, "name": { "$ref": "#/$defs/text" }, "x12": { "type": "string" }, "edifact": { "type": "string" }, "gs1": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "pitfalls": { "type": "array" },
+    "sources": { "type": "array", "items": { "type": "object", "required": ["title", "url"] } }
+  }
+}
